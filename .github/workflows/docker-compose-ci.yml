@@ -1,4 +1,4 @@
-name: Docker Compose CI
+nnname: Docker Compose CI
 
 on:
   push:
