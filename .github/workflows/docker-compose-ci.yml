@@ -1,0 +1,20 @@
+name: Docker Compose CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-compose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Siapkan file .env dari contoh
+        run: cp .env.example .env
+
+      - name: Validasi konfigurasi Docker Compose
+        run: docker compose config -q
